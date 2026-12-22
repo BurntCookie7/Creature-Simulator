@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bd2syrhcaeoju"]
+
+[ext_resource type="Texture2D" uid="uid://go7ej7wqn13n" path="res://Creature/Sprites/CreatureIdle.png" id="1_hh6k4"]
+[ext_resource type="Script" uid="uid://bujilxkmp4ko5" path="res://Creature/CreatureBehavior.gd" id="1_mn46j"]
+[ext_resource type="Script" uid="uid://d0eoedvrkyewr" path="res://Creature/StatsData.gd" id="2_x6ac7"]
+
+[sub_resource type="Resource" id="Resource_x6ac7"]
+script = ExtResource("2_x6ac7")
+metadata/_custom_type_script = "uid://d0eoedvrkyewr"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_io4k1"]
+radius = 51.0392
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=580027231]
+z_index = 1
+motion_mode = 1
+platform_on_leave = 2
+script = ExtResource("1_mn46j")
+stat_data = SubResource("Resource_x6ac7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=455177694]
+scale = Vector2(1.410768, 1.410768)
+texture = ExtResource("1_hh6k4")
+offset = Vector2(1.815, 10.155)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=636609465]
+position = Vector2(0, -16)
+shape = SubResource("CircleShape2D_io4k1")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1317371188]
+avoidance_enabled = true
+radius = 100.0

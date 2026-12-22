@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cf23sb8ykvam2"]
+
+[ext_resource type="Texture2D" uid="uid://cr5leboqec4wg" path="res://Bush/Sprites/Bush.png" id="1_a8vke"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2623n"]
+radius = 178.70926
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=2122421190 groups=["Bush"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=207848882]
+scale = Vector2(0.60546875, 0.60546875)
+texture = ExtResource("1_a8vke")
+
+[node name="SpawnLimmit" type="Area2D" parent="." unique_id=1966533646]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnLimmit" unique_id=1820723237]
+shape = SubResource("CircleShape2D_2623n")

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cmj0fqrpywutr"]
+
+[ext_resource type="Script" uid="uid://dq6kc7t5kevnm" path="res://Scripts/Camera.gd" id="1_cwqeq"]
+[ext_resource type="PackedScene" uid="uid://bd2syrhcaeoju" path="res://Creature/Creature.tscn" id="1_gxo8o"]
+[ext_resource type="PackedScene" uid="uid://dkihjsa7wp37u" path="res://Map/Map.tscn" id="2_24d08"]
+[ext_resource type="Script" uid="uid://bo5wlvmoix538" path="res://Scripts/MouseHandler.gd" id="3_170dk"]
+
+[node name="Node2D" type="Node2D" unique_id=1814960329]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=854966487]
+limit_enabled = false
+script = ExtResource("1_cwqeq")
+
+[node name="CharacterBody2D" parent="." unique_id=580027231 instance=ExtResource("1_gxo8o")]
+position = Vector2(574, 268)
+
+[node name="Map" parent="." unique_id=1640728162 instance=ExtResource("2_24d08")]
+
+[node name="MouseHandler" type="Node2D" parent="." unique_id=660929155]
+script = ExtResource("3_170dk")
+
+[node name="Creatures" type="Node" parent="." unique_id=975510699]
