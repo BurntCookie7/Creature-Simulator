@@ -1,17 +1,40 @@
 [gd_scene format=3 uid="uid://cf23sb8ykvam2"]
 
 [ext_resource type="Texture2D" uid="uid://cr5leboqec4wg" path="res://Bush/Sprites/Bush.png" id="1_a8vke"]
+[ext_resource type="Script" uid="uid://qg74mv1e86dy" path="res://Bush/Bush.gd" id="1_ulumj"]
+[ext_resource type="Texture2D" uid="uid://cmv5btkutxni6" path="res://Bush/Sprites/Berry.png" id="2_hrqrg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2623n"]
 radius = 178.70926
 
 [node name="StaticBody2D" type="StaticBody2D" unique_id=2122421190 groups=["Bush"]]
+script = ExtResource("1_ulumj")
+berry_sprite = ExtResource("2_hrqrg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=207848882]
-scale = Vector2(0.60546875, 0.60546875)
+scale = Vector2(0.8105468, 0.8105468)
 texture = ExtResource("1_a8vke")
 
-[node name="SpawnLimmit" type="Area2D" parent="." unique_id=1966533646]
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1966533646]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnLimmit" unique_id=1820723237]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1820723237]
 shape = SubResource("CircleShape2D_2623n")
+
+[node name="BerrySpawns" type="Node2D" parent="." unique_id=482959147]
+
+[node name="Spawn0" type="Node2D" parent="BerrySpawns" unique_id=330169764]
+position = Vector2(-12, -17)
+
+[node name="Sprite2D" type="Sprite2D" parent="BerrySpawns/Spawn0" unique_id=1746249240]
+
+[node name="Spawn1" type="Node2D" parent="BerrySpawns" unique_id=835889434]
+position = Vector2(48, 7)
+
+[node name="Sprite2D" type="Sprite2D" parent="BerrySpawns/Spawn1" unique_id=2008902531]
+
+[node name="Spawn2" type="Node2D" parent="BerrySpawns" unique_id=1261359444]
+position = Vector2(-56, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="BerrySpawns/Spawn2" unique_id=794237123]
+
+[node name="GrowTimer" type="Timer" parent="." unique_id=2044029352]

@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bd2syrhcaeoju" path="res://Creature/Creature.tscn" id="1_gxo8o"]
 [ext_resource type="PackedScene" uid="uid://dkihjsa7wp37u" path="res://Map/Map.tscn" id="2_24d08"]
 [ext_resource type="Script" uid="uid://bo5wlvmoix538" path="res://Scripts/MouseHandler.gd" id="3_170dk"]
+[ext_resource type="PackedScene" uid="uid://oyhj1hfbyqo" path="res://UI/CreatureUI.tscn" id="5_3ipfy"]
+[ext_resource type="Script" uid="uid://det2k06yycxd6" path="res://UI/MasterUIHandler.gd" id="5_g0d6c"]
 
 [node name="Node2D" type="Node2D" unique_id=1814960329]
 
@@ -20,3 +22,9 @@ position = Vector2(574, 268)
 script = ExtResource("3_170dk")
 
 [node name="Creatures" type="Node" parent="." unique_id=975510699]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1207670061]
+script = ExtResource("5_g0d6c")
+
+[node name="CreatureUI" parent="CanvasLayer" unique_id=421568965 instance=ExtResource("5_3ipfy")]
+mouse_filter = 1

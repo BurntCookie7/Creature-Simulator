@@ -1,6 +1,8 @@
 extends CharacterBody2D
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var navigation: NavigationAgent2D = $NavigationAgent2D
+@onready var nameTag: Label = $Sprite2D/NameTag
+@onready var collision: CollisionShape2D = $CollisionShape2D
 
 @export var stat_data: CreatureStats
 
@@ -10,7 +12,24 @@ const TURNSPEED = 600.0  # degrees per second (same as 10 per frame at 60 fps)
 var heading := 0.
 var spawned: bool = false
 var navigationTime = 0.0
+var dragging: bool
+var defaultScale = scale
+var inWater: bool = false
 #var wanderRadius = 200.0
+
+func _input_event(viewport, event, shape_idx):
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		dragging = true
+		scale *= 1.2
+	elif event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		dragging = false
+		scale = defaultScale
+		navigationTime = 0.0
+	if event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		Global.canvasLayer.find_child("CreatureUI").creatureSelected(self)
+
+func _exit_tree() -> void:
+	Global.population -= 1
 
 func _ready() -> void:
 	sprite.self_modulate = Color.from_hsv(randf(), 1.0, randf_range(0.5, 1.0))
@@ -27,16 +46,23 @@ func _ready() -> void:
 	stat_data.randomizeStats()
 
 func _physics_process(delta: float) -> void:
-	if not spawned:
-		return
-	
-	navigationTime -= delta
-	if navigationTime <= 0.0 or navigation.is_navigation_finished():
-		navigate()
-		return
+	nameTag.text = stat_data.name
+	if spawned:
+		getCurrentTile()
+		waterHandler()
+	if not dragging:
+		if not spawned:
+			return
+		
+		navigationTime -= delta
+		if navigationTime <= 0.0 or navigation.is_navigation_finished():
+			navigate()
+			return
 
-	var next = navigation.get_next_path_position()
-	velocity = global_position.direction_to(next) * SPEED
+		var next = navigation.get_next_path_position()
+		velocity = global_position.direction_to(next) * SPEED
+	else:
+		global_position = get_global_mouse_position()
 	move_and_slide()
 	
 func getRandomPoint() -> Vector2:
@@ -61,3 +87,26 @@ func getReachablePoint() -> Vector2:
 		if not path.is_empty() and path[-1].distance_to(target) < 2.0:
 			return target
 	return global_position
+
+func select():
+	pass
+
+func getCurrentTile():
+	if not dragging:
+		var local_pos = Global.tileMap.to_local(global_position)
+		var currentTile = Global.tileMap.local_to_map(local_pos)
+		if not currentTile == null:
+			var tile_data = Global.tileMap.get_cell_tile_data(currentTile)
+			if not tile_data == null:
+				if tile_data.get_custom_data("isWater"):
+					inWater = true
+					return
+				else:
+					inWater = false
+					return
+		inWater = false
+		
+func waterHandler():
+	if inWater:
+		queue_free()
+	

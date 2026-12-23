@@ -7,7 +7,8 @@ extends Node2D
 @export var noise_scale: float = 1.0
 @export var water_height: float = -0.1
 @export var sand_height: float = -0.05
-@export var dirt_height: float = 0.0
+@export var dirt_height: float = 0.1
+@export var bush_scene: PackedScene
 
 func generateSeed():
 	heightNoise.seed = randi()
@@ -30,6 +31,19 @@ func generateMap():
 				
 func _ready() -> void:
 	generateMap()
-	await get_tree().physics_frame
-	await get_tree().physics_frame
+	while getRandomPoint() == Vector2.ZERO:
+		await get_tree().physics_frame
 	Global.mapGenerated = true
+	Global.seed = heightNoise.seed
+	spawnBushes(50)
+	
+
+func spawnBushes(amount: int):
+	for i in range(amount):
+		var bush_instance = bush_scene.instantiate()
+		bush_instance.global_position = getRandomPoint()
+		get_tree().root.add_child(bush_instance)
+
+func getRandomPoint():
+	var map = get_world_2d().navigation_map
+	return NavigationServer2D.map_get_random_point(map, 1, true)

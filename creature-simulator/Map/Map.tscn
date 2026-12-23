@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dkihjsa7wp37u"]
 
 [ext_resource type="Script" uid="uid://8ieg4rvuidkq" path="res://Map/Map.gd" id="1_7s3fs"]
+[ext_resource type="PackedScene" uid="uid://cf23sb8ykvam2" path="res://Bush/Bush.tscn" id="2_2623n"]
 [ext_resource type="PackedScene" uid="uid://bd2syrhcaeoju" path="res://Creature/Creature.tscn" id="2_wgwpm"]
 [ext_resource type="Script" uid="uid://cd88wkah0nfvq" path="res://Map/MapGenerator.gd" id="3_wgwpm"]
 [ext_resource type="Texture2D" uid="uid://5x860vm3ieps" path="res://Textures/TileSet.png" id="4_wgwpm"]
@@ -22,27 +23,23 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)])
 agent_radius = 0.0
 
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_wgwpm"]
-vertices = PackedVector2Array(64, 64, -64, 64, -64, -64, 64, -64)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)])
-agent_radius = 0.0
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wgwpm"]
 resource_name = "Default"
 texture = ExtResource("4_wgwpm")
 texture_region_size = Vector2i(128, 128)
 1:0/0 = 0
-1:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_wgwpm")
 0:0/0 = 0
 0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2623n")
 0:1/0 = 0
 0:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qtvud")
 1:1/0 = 0
+1:1/0/custom_data_0 = true
 
 [sub_resource type="TileSet" id="TileSet_7s3fs"]
 tile_size = Vector2i(128, 128)
 navigation_layer_0/layers = 1
+custom_data_layer_0/name = "isWater"
+custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_wgwpm")
 
 [node name="Node2D" type="Node2D" unique_id=1640728162]
@@ -54,6 +51,7 @@ creature_scene = ExtResource("2_wgwpm")
 [node name="MapGeneration" type="Node2D" parent="." unique_id=1610906489]
 script = ExtResource("3_wgwpm")
 heightNoise = SubResource("FastNoiseLite_qtvud")
+bush_scene = ExtResource("2_2623n")
 
 [node name="Map" type="TileMapLayer" parent="." unique_id=1074229823]
 tile_set = SubResource("TileSet_7s3fs")
