@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://17nowkru3oie" path="res://UI/CreatureUiHandler.gd" id="1_605kq"]
 [ext_resource type="FontFile" uid="uid://upx7pudp6idg" path="res://Fonts/Anak Bijak.otf" id="3_0ljhj"]
+[ext_resource type="FontFile" uid="uid://kdtqpmnfmp8l" path="res://Fonts/BarberChop.otf" id="3_vgmtx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vgmtx"]
 content_margin_left = 0.0
@@ -129,6 +130,22 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_0ljhj")
 placeholder_text = "Enter Name"
 alignment = 1
 virtual_keyboard_enabled = false
+
+[node name="WorldSeed" type="Label" parent="Panel" unique_id=854227519]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -48.0
+offset_right = -24.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("3_vgmtx")
+theme_override_font_sizes/font_size = 27
+text = "World Seed:"
 
 [node name="Population" type="Label" parent="." unique_id=820395614]
 layout_mode = 0

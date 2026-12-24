@@ -121,5 +121,96 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_mit07")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8xjs2")
 text = "Load World"
 
+[node name="MapSeed" type="Label" parent="Panel/TextureRect" unique_id=73749318]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -431.5
+offset_top = -274.0
+offset_right = 183.5
+offset_bottom = -186.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "Map Seed (optional)"
+
+[node name="LineEdit" type="LineEdit" parent="Panel/TextureRect/MapSeed" unique_id=895666494]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 44.0
+offset_top = -46.0
+offset_right = 296.0
+offset_bottom = 50.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+placeholder_text = "null"
+alignment = 1
+
+[node name="MapSize" type="Label" parent="Panel/TextureRect" unique_id=1411212653]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -575.5
+offset_top = -157.0
+offset_right = 39.5
+offset_bottom = -69.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "Map Scale (optional)"
+
+[node name="XVal" type="SpinBox" parent="Panel/TextureRect/MapSize" unique_id=738877161]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 46.0
+offset_top = -48.0
+offset_right = 316.0
+offset_bottom = 48.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = SubResource("Theme_10ccs")
+min_value = 1.0
+max_value = 500.0
+value = 100.0
+alignment = 1
+
+[node name="YVal" type="SpinBox" parent="Panel/TextureRect/MapSize" unique_id=1530748521]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 321.0
+offset_top = -48.0
+offset_right = 591.0
+offset_bottom = 48.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = SubResource("Theme_10ccs")
+min_value = 1.0
+max_value = 500.0
+value = 150.0
+alignment = 1
+
 [connection signal="value_changed" from="Panel/TextureRect/Label/SpinBox" to="." method="_on_spin_box_value_changed"]
 [connection signal="pressed" from="Panel/TextureRect/Load Map" to="." method="_on_load_map_pressed"]
+[connection signal="text_changed" from="Panel/TextureRect/MapSeed/LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="text_submitted" from="Panel/TextureRect/MapSeed/LineEdit" to="." method="_on_line_edit_text_submitted"]
+[connection signal="value_changed" from="Panel/TextureRect/MapSize/XVal" to="." method="_on_x_val_value_changed"]
+[connection signal="value_changed" from="Panel/TextureRect/MapSize/YVal" to="." method="_on_y_val_value_changed"]

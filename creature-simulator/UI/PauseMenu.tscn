@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://bdvadnge3b8ik"]
+
+[ext_resource type="Script" uid="uid://bgeqnre23wly5" path="res://UI/PauseMenuHandler.gd" id="1_05bun"]
+
+[sub_resource type="Gradient" id="Gradient_5mt5m"]
+offsets = PackedFloat32Array(0.6911392, 1)
+colors = PackedColorArray(0, 0, 0, 0.8039216, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5mt5m"]
+gradient = SubResource("Gradient_5mt5m")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.87464386, 0.14245014)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_05bun"]
+bg_color = Color(0.0468, 0.6700201, 0.78, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Control" type="Control" unique_id=1156739928]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_05bun")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=865456973]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_5mt5m")
+
+[node name="Return" type="Button" parent="TextureRect" unique_id=1268180080]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = -269.0
+offset_right = 111.0
+offset_bottom = -171.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_05bun")
+text = "Return"
+
+[node name="Save" type="Button" parent="TextureRect" unique_id=1969785146]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = -127.0
+offset_right = 111.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_05bun")
+text = "Save"
+
+[node name="Quit" type="Button" parent="TextureRect" unique_id=358848708]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = 18.0
+offset_right = 111.0
+offset_bottom = 116.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_05bun")
+text = "Quit"
+
+[node name="MainMenu" type="Button" parent="TextureRect" unique_id=1582719223]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -179.5
+offset_top = 165.0
+offset_right = 179.5
+offset_bottom = 263.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_05bun")
+text = "Main Menu"
+
+[connection signal="pressed" from="TextureRect/Return" to="." method="_on_return_pressed"]
+[connection signal="pressed" from="TextureRect/Save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="TextureRect/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="TextureRect/MainMenu" to="." method="_on_main_menu_pressed"]

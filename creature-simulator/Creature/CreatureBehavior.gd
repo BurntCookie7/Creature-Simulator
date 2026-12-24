@@ -5,7 +5,7 @@ extends CharacterBody2D
 @onready var collision: CollisionShape2D = $CollisionShape2D
 # @onready var movementTween = get_tree().create_tween()
 
-@export var stat_data: CreatureStats
+var stat_data: CreatureStats
 
 const SPEED = 100.0
 const TURNSPEED = 600.0  # degrees per second (same as 10 per frame at 60 fps)
@@ -18,6 +18,7 @@ var dragging: bool
 var defaultScale = scale
 var inWater: bool = false
 var gender: int
+var needsPosition: bool = false
 
 #var wanderRadius = 200.0
 
@@ -36,26 +37,30 @@ func _exit_tree() -> void:
 	Global.population -= 1
 
 func _ready() -> void:
+	if stat_data == null: # fallback for creatures spawned elsewhere
+		stat_data = CreatureStats.new()
+		stat_data.randomizeStats()
+	sprite.self_modulate = stat_data.color
+
 	var point := Vector2.ZERO
 	while point == Vector2.ZERO:
 		await get_tree().physics_frame
 		point = getRandomPoint()
-
-	global_position = point
+	
+	if needsPosition:
+		global_position = point
+	
 	navigate()
 	spawned = true
-	stat_data = stat_data.duplicate()
-	stat_data.randomizeStats()
-	sprite.self_modulate = stat_data.color
 
-func _draw() -> void:
-	if not dragging:
-		return
-	if stat_data == null:
-		return
-	var radius = stat_data.SightRange / global_scale.x  # stays accurate when picked up
-	draw_circle(Vector2.ZERO, radius, Color(stat_data.color, 0.3))  # faint fill
-	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 64, Color(stat_data.color, 0.6), 2.0)  # outline
+#func _draw() -> void:
+#	if not dragging:
+#		return
+#	if stat_data == null:
+#		return
+#	var radius = stat_data.SightRange / global_scale.x  # stays accurate when picked up
+#	draw_circle(Vector2.ZERO, radius, Color(stat_data.color, 0.3))  # faint fill
+#	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 64, Color(stat_data.color, 0.6), 2.0)  # outline
 
 func _physics_process(delta: float) -> void:
 	nameTag.text = stat_data.name

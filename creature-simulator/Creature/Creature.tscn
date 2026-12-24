@@ -43,19 +43,19 @@ texture = ExtResource("1_hh6k4")
 offset = Vector2(1.815, 10.155)
 
 [node name="NameTag" type="Label" parent="Sprite2D" unique_id=1556647701]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -144.80704
-offset_top = -80.80702
-offset_right = 21.060051
-offset_bottom = -57.807022
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -62.37737
+offset_top = -76.55405
+offset_right = -62.377365
+offset_bottom = -55.554047
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("4_s50af")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=636609465]
+visible = false
 position = Vector2(0, -16)
 shape = SubResource("CircleShape2D_io4k1")
 
@@ -65,6 +65,7 @@ avoidance_enabled = true
 radius = 100.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1665404070]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1792417366]
 shape = SubResource("CircleShape2D_pq0tn")

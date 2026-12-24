@@ -11,7 +11,11 @@ extends Node2D
 @export var bush_scene: PackedScene
 
 func generateSeed():
-	heightNoise.seed = randi()
+	if Global.mapSeed == null:
+		heightNoise.seed = randi()
+		Global.mapSeed = heightNoise.seed
+	else:
+		heightNoise.seed = Global.mapSeed
 	
 func generateMap():
 	generateSeed()
@@ -34,8 +38,9 @@ func _ready() -> void:
 	while getRandomPoint() == Vector2.ZERO:
 		await get_tree().physics_frame
 	Global.mapGenerated = true
-	Global.seed = heightNoise.seed
-	spawnBushes(50)
+	if not Global.continued:
+		Global.seed = heightNoise.seed
+		spawnBushes(50)
 	
 
 func spawnBushes(amount: int):

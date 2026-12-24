@@ -3,6 +3,7 @@ extends Control
 @onready var nameLabel: LineEdit = $Panel/Name
 @onready var population: Label = $Population
 @onready var stats_label: RichTextLabel = $Panel/Stats/StatsLabel
+@onready var world_seed: Label = $Panel/WorldSeed
 
 var selectedCreature
 
@@ -33,6 +34,7 @@ func creatureSelected(creature):
 	stats_label.append_text("Speed: " + str(round(selectedCreature.stat_data.SPEED)) + "\n")
 	stats_label.append_text("Sight: " + str(round(selectedCreature.stat_data.SightRange)) + "\n")
 	stats_label.append_text("Wander Duration: " + str(round(selectedCreature.stat_data.wanderDuration)) + "\n")
+	world_seed.text = "World Seed: " + str(Global.mapSeed)
 
 #EXIT
 func _on_button_pressed() -> void:

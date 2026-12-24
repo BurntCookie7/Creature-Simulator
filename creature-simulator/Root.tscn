@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://oyhj1hfbyqo" path="res://UI/CreatureUI.tscn" id="5_3ipfy"]
 [ext_resource type="Script" uid="uid://det2k06yycxd6" path="res://UI/MasterUIHandler.gd" id="5_g0d6c"]
 [ext_resource type="PackedScene" uid="uid://4ggghn0u1u7p" path="res://UI/Loading.tscn" id="7_f5i44"]
+[ext_resource type="PackedScene" uid="uid://bdvadnge3b8ik" path="res://UI/PauseMenu.tscn" id="7_n0g3p"]
 
 [node name="Node2D" type="Node2D" unique_id=1814960329]
 
@@ -32,5 +33,9 @@ mouse_filter = 1
 [node name="Loading" parent="CanvasLayer" unique_id=1265785392 instance=ExtResource("7_f5i44")]
 visible = false
 z_index = 500
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1156739928 instance=ExtResource("7_n0g3p")]
+process_mode = 3
+visible = false
 
 [node name="Map" parent="." unique_id=1640728162 instance=ExtResource("2_24d08")]

@@ -20,3 +20,20 @@ func setStatsAsChild(parent1, parent2):
 	wanderDuration = (parent1.stat_data.wanderDuration + parent2.stat_data.wanderDuration) / 2.0
 	color = (parent1.stat_data.color + parent2.stat_data.color) / 2
 	
+func to_dict() -> Dictionary:
+	return {
+		"SPEED": SPEED,
+		"SightRange": SightRange,
+		"wanderDuration": wanderDuration,
+		"name": name,
+		"hunger": hunger,
+		"color": color,
+	}
+	
+func from_dict(data: Dictionary):
+	SPEED = data.SPEED
+	SightRange = data.SightRange
+	wanderDuration = data.wanderDuration
+	name = data.name
+	hunger = data.hunger
+	color = data.color
