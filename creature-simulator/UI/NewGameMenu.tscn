@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://bnq48ncv6sscv"]
+
+[ext_resource type="Script" uid="uid://ch8cc8ul1iqxl" path="res://UI/NewGameMenuHandler.gd" id="1_6lnvs"]
+[ext_resource type="FontFile" uid="uid://upx7pudp6idg" path="res://Fonts/Anak Bijak.otf" id="2_k72se"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10ccs"]
+bg_color = Color(0.12818485, 0.72453564, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_k72se"]
+colors = PackedColorArray(0.16799994, 0.84, 0, 1, 0.08799997, 0.44, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6lnvs"]
+gradient = SubResource("Gradient_k72se")
+fill_from = Vector2(1, 0)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Theme" id="Theme_10ccs"]
+default_font_size = 64
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mit07"]
+bg_color = Color(1.6364455e-06, 0.61672086, 0.78086066, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8xjs2"]
+bg_color = Color(6.016344e-07, 0.27158546, 0.35178748, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Control" type="Control" unique_id=1500367138]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6lnvs")
+
+[node name="Panel" type="Panel" parent="." unique_id=2145035359]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_10ccs")
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1716384182]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_6lnvs")
+
+[node name="Label" type="Label" parent="Panel/TextureRect" unique_id=790036842]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -431.0
+offset_top = -395.0
+offset_right = 207.0
+offset_bottom = -307.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "Starting Population"
+
+[node name="SpinBox" type="SpinBox" parent="Panel/TextureRect/Label" unique_id=558242734]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 21.0
+offset_top = -48.0
+offset_right = 291.0
+offset_bottom = 48.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = SubResource("Theme_10ccs")
+min_value = 1.0
+max_value = 500.0
+value = 100.0
+alignment = 1
+
+[node name="Load Map" type="Button" parent="Panel/TextureRect" unique_id=2050017361]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -270.5
+offset_top = -212.0
+offset_right = 270.5
+offset_bottom = -101.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_k72se")
+theme_override_font_sizes/font_size = 79
+theme_override_styles/normal = SubResource("StyleBoxFlat_mit07")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mit07")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8xjs2")
+text = "Load World"
+
+[connection signal="value_changed" from="Panel/TextureRect/Label/SpinBox" to="." method="_on_spin_box_value_changed"]
+[connection signal="pressed" from="Panel/TextureRect/Load Map" to="." method="_on_load_map_pressed"]

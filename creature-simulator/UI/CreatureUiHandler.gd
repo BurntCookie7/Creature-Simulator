@@ -22,12 +22,17 @@ func _physics_process(delta: float) -> void:
 
 
 func creatureSelected(creature):
+	stats_label.clear()
 	selectedCreature = creature
 	if not selectedCreature.stat_data.name == null:
 		nameLabel.text = selectedCreature.stat_data.name
 	else:
 		nameLabel.text = nameLabel.placeholder_text
 	panel.show()
+	stats_label.append_text("Color: " + "#" + str(selectedCreature.stat_data.color.to_html()) + "\n")
+	stats_label.append_text("Speed: " + str(round(selectedCreature.stat_data.SPEED)) + "\n")
+	stats_label.append_text("Sight: " + str(round(selectedCreature.stat_data.SightRange)) + "\n")
+	stats_label.append_text("Wander Duration: " + str(round(selectedCreature.stat_data.wanderDuration)) + "\n")
 
 #EXIT
 func _on_button_pressed() -> void:

@@ -3,18 +3,22 @@ extends CharacterBody2D
 @onready var navigation: NavigationAgent2D = $NavigationAgent2D
 @onready var nameTag: Label = $Sprite2D/NameTag
 @onready var collision: CollisionShape2D = $CollisionShape2D
+# @onready var movementTween = get_tree().create_tween()
 
 @export var stat_data: CreatureStats
 
 const SPEED = 100.0
 const TURNSPEED = 600.0  # degrees per second (same as 10 per frame at 60 fps)
-
+enum States{WANDERING, HUNGRY, FREAKY}
+var state: States = States.WANDERING
 var heading := 0.
 var spawned: bool = false
 var navigationTime = 0.0
 var dragging: bool
 var defaultScale = scale
 var inWater: bool = false
+var gender: int
+
 #var wanderRadius = 200.0
 
 func _input_event(viewport, event, shape_idx):
@@ -32,8 +36,6 @@ func _exit_tree() -> void:
 	Global.population -= 1
 
 func _ready() -> void:
-	sprite.self_modulate = Color.from_hsv(randf(), 1.0, randf_range(0.5, 1.0))
-
 	var point := Vector2.ZERO
 	while point == Vector2.ZERO:
 		await get_tree().physics_frame
@@ -44,25 +46,25 @@ func _ready() -> void:
 	spawned = true
 	stat_data = stat_data.duplicate()
 	stat_data.randomizeStats()
+	sprite.self_modulate = stat_data.color
+
+func _draw() -> void:
+	if not dragging:
+		return
+	if stat_data == null:
+		return
+	var radius = stat_data.SightRange / global_scale.x  # stays accurate when picked up
+	draw_circle(Vector2.ZERO, radius, Color(stat_data.color, 0.3))  # faint fill
+	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 64, Color(stat_data.color, 0.6), 2.0)  # outline
 
 func _physics_process(delta: float) -> void:
 	nameTag.text = stat_data.name
+	queue_redraw()
 	if spawned:
 		getCurrentTile()
 		waterHandler()
-	if not dragging:
-		if not spawned:
-			return
-		
-		navigationTime -= delta
-		if navigationTime <= 0.0 or navigation.is_navigation_finished():
-			navigate()
-			return
-
-		var next = navigation.get_next_path_position()
-		velocity = global_position.direction_to(next) * SPEED
-	else:
-		global_position = get_global_mouse_position()
+		stateHandler(delta)
+	
 	move_and_slide()
 	
 func getRandomPoint() -> Vector2:
@@ -74,7 +76,7 @@ func navigate():
 	navigationTime = randf_range(1.0, stat_data.wanderDuration)
 
 func getNearbyPoint() -> Vector2:
-	var offset = Vector2.from_angle(randf() * TAU) * sqrt(randf()) * stat_data.wanderDistance
+	var offset = Vector2.from_angle(randf() * TAU) * sqrt(randf()) * stat_data.SightRange
 	var map = navigation.get_navigation_map()
 	return NavigationServer2D.map_get_closest_point(map, global_position + offset)
 	
@@ -109,4 +111,27 @@ func getCurrentTile():
 func waterHandler():
 	if inWater:
 		queue_free()
-	
+		
+func stateHandler(delta):
+	var next: States
+	match state:
+		States.WANDERING:
+			if not dragging:
+				if not spawned:
+					return
+				
+				navigationTime -= delta
+				if navigationTime <= 0.0:
+					navigate()
+					return
+
+				if navigation.is_navigation_finished():
+					velocity = Vector2.ZERO
+					navigationTime = min(navigationTime, 1.0)  # pause up to 1s, then pick a new spot
+					return
+
+				var nextPosition = navigation.get_next_path_position()
+				velocity = global_position.direction_to(nextPosition) * SPEED
+				
+			else:
+				global_position = get_global_mouse_position()

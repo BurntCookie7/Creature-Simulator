@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Creature Simulator"
-run/main_scene="uid://cmj0fqrpywutr"
+run/main_scene="uid://b217nm0cbs5cv"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

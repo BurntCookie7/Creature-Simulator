@@ -9,16 +9,33 @@
 script = ExtResource("2_x6ac7")
 metadata/_custom_type_script = "uid://d0eoedvrkyewr"
 
+[sub_resource type="Gradient" id="Gradient_s50af"]
+offsets = PackedFloat32Array(0.66329116, 0.6759494)
+colors = PackedColorArray(0, 0, 0, 0.57254905, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tx43i"]
+gradient = SubResource("Gradient_s50af")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_io4k1"]
 radius = 51.0392
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=580027231]
+[sub_resource type="CircleShape2D" id="CircleShape2D_pq0tn"]
+radius = 135.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=580027231 groups=["Creature"]]
 z_index = 1
 input_pickable = true
 motion_mode = 1
 platform_on_leave = 2
 script = ExtResource("1_mn46j")
 stat_data = SubResource("Resource_x6ac7")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=82947251]
+position = Vector2(1.1920929e-06, 59.499992)
+scale = Vector2(1.09375, 0.578125)
+texture = SubResource("GradientTexture2D_tx43i")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=455177694]
 scale = Vector2(1.410768, 1.410768)
@@ -46,3 +63,8 @@ shape = SubResource("CircleShape2D_io4k1")
 path_desired_distance = 1.0
 avoidance_enabled = true
 radius = 100.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1665404070]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1792417366]
+shape = SubResource("CircleShape2D_pq0tn")

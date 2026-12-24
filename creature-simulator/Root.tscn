@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bo5wlvmoix538" path="res://Scripts/MouseHandler.gd" id="3_170dk"]
 [ext_resource type="PackedScene" uid="uid://oyhj1hfbyqo" path="res://UI/CreatureUI.tscn" id="5_3ipfy"]
 [ext_resource type="Script" uid="uid://det2k06yycxd6" path="res://UI/MasterUIHandler.gd" id="5_g0d6c"]
+[ext_resource type="PackedScene" uid="uid://4ggghn0u1u7p" path="res://UI/Loading.tscn" id="7_f5i44"]
 
 [node name="Node2D" type="Node2D" unique_id=1814960329]
 
@@ -16,8 +17,6 @@ script = ExtResource("1_cwqeq")
 [node name="CharacterBody2D" parent="." unique_id=580027231 instance=ExtResource("1_gxo8o")]
 position = Vector2(574, 268)
 
-[node name="Map" parent="." unique_id=1640728162 instance=ExtResource("2_24d08")]
-
 [node name="MouseHandler" type="Node2D" parent="." unique_id=660929155]
 script = ExtResource("3_170dk")
 
@@ -27,4 +26,11 @@ script = ExtResource("3_170dk")
 script = ExtResource("5_g0d6c")
 
 [node name="CreatureUI" parent="CanvasLayer" unique_id=421568965 instance=ExtResource("5_3ipfy")]
+z_index = 500
 mouse_filter = 1
+
+[node name="Loading" parent="CanvasLayer" unique_id=1265785392 instance=ExtResource("7_f5i44")]
+visible = false
+z_index = 500
+
+[node name="Map" parent="." unique_id=1640728162 instance=ExtResource("2_24d08")]

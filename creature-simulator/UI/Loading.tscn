@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://4ggghn0u1u7p"]
+
+[ext_resource type="FontFile" uid="uid://upx7pudp6idg" path="res://Fonts/Anak Bijak.otf" id="1_mi2hh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sti1x"]
+bg_color = Color(0.047557652, 0.047557652, 0.047557607, 1)
+
+[node name="Control" type="Control" unique_id=1265785392]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1946301823]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sti1x")
+
+[node name="Label" type="Label" parent="Panel" unique_id=1124084306]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -241.0
+offset_top = -86.0
+offset_right = 241.0
+offset_bottom = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_mi2hh")
+theme_override_font_sizes/font_size = 126
+text = "Loading"
